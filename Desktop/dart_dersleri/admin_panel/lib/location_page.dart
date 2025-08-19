@@ -6,7 +6,7 @@ class LocationPage extends StatefulWidget {
   final String restaurantName;
   final String address;
   final String distance;
-  final GeoPoint konum; // GeoPoint olarak değiştirildi
+  final GeoPoint konum; 
 
   const LocationPage({
     super.key,
@@ -23,7 +23,7 @@ class LocationPage extends StatefulWidget {
 class _LocationPageState extends State<LocationPage> {
   bool _showInteractiveMap = false;
 
-  // GeoPoint'ten latitude ve longitude alma
+  
   double get latitude => widget.konum.latitude;
   double get longitude => widget.konum.longitude;
 
@@ -60,7 +60,7 @@ class _LocationPageState extends State<LocationPage> {
       ),
       body: Column(
         children: [
-          // Restoran bilgileri kartı
+         
           Card(
             margin: const EdgeInsets.all(16),
             elevation: 4,
@@ -127,7 +127,6 @@ class _LocationPageState extends State<LocationPage> {
             ),
           ),
 
-          // Koordinat bilgileri (sadece interaktif harita gösterilmiyorsa)
           if (!_showInteractiveMap || !hasValidCoordinates)
             Card(
               margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -195,7 +194,6 @@ class _LocationPageState extends State<LocationPage> {
 
           const SizedBox(height: 16),
 
-          // Harita alanı
           Expanded(
             child: Card(
               margin: const EdgeInsets.all(16),
@@ -267,7 +265,6 @@ class _LocationPageState extends State<LocationPage> {
             ),
           ),
 
-          // Alt butonlar
           Padding(
             padding: const EdgeInsets.all(16),
             child: Row(
@@ -313,7 +310,6 @@ class _LocationPageState extends State<LocationPage> {
     );
   }
 
-  // İnteraktif harita widget'ı
   Widget _buildInteractiveMap() {
     return Container(
       width: double.infinity,
@@ -330,18 +326,15 @@ class _LocationPageState extends State<LocationPage> {
       ),
       child: Stack(
         children: [
-          // Grid pattern arka plan
           CustomPaint(
             painter: GridPainter(),
             size: Size.infinite,
           ),
           
-          // Merkez marker ve restoran bilgisi
           Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // Animated marker
                 TweenAnimationBuilder(
                   duration: const Duration(milliseconds: 800),
                   tween: Tween<double>(begin: 0, end: 1),
@@ -372,7 +365,6 @@ class _LocationPageState extends State<LocationPage> {
                 ),
                 const SizedBox(height: 12),
                 
-                // Restoran bilgi kartı
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   decoration: BoxDecoration(
@@ -414,7 +406,6 @@ class _LocationPageState extends State<LocationPage> {
             ),
           ),
 
-          // Koordinat bilgisi (sol alt köşe)
           Positioned(
             left: 16,
             bottom: 16,
@@ -459,7 +450,6 @@ class _LocationPageState extends State<LocationPage> {
             ),
           ),
 
-          // Zoom kontrolleri (sağ alt)
           Positioned(
             right: 16,
             bottom: 16,
@@ -486,7 +476,6 @@ class _LocationPageState extends State<LocationPage> {
             ),
           ),
 
-          // Google Maps'te aç butonu (sağ üst)
           Positioned(
             right: 16,
             top: 16,
@@ -498,7 +487,6 @@ class _LocationPageState extends State<LocationPage> {
             ),
           ),
 
-          // Merkeze dön butonu (sol üst)
           Positioned(
             left: 16,
             top: 16,
@@ -557,10 +545,8 @@ class _LocationPageState extends State<LocationPage> {
     
     String url;
     if (hasValidCoordinates) {
-      // Koordinatlarla Google Maps URL'i
       url = 'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude';
     } else if (widget.address.isNotEmpty) {
-      // Adresle Google Maps URL'i
       final encodedAddress = Uri.encodeComponent(widget.address);
       url = 'https://www.google.com/maps/search/?api=1&query=$encodedAddress';
     } else {
@@ -628,9 +614,7 @@ class _LocationPageState extends State<LocationPage> {
             label: 'PAYLAŞ',
             textColor: Colors.white,
             onPressed: () {
-              // Share paketi kullanılabilir: Share.share(locationText);
               
-              // Şimdilik konsola yazdırma
               debugPrint('Paylaşılacak metin: $locationText');
               
               if (mounted) {
@@ -649,7 +633,6 @@ class _LocationPageState extends State<LocationPage> {
   }
 }
 
-// Grid pattern çizici
 class GridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
@@ -659,12 +642,10 @@ class GridPainter extends CustomPainter {
 
     const double gridSpacing = 50;
 
-    // Dikey çizgiler
     for (double x = 0; x < size.width; x += gridSpacing) {
       canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
     }
 
-    // Yatay çizgiler
     for (double y = 0; y < size.height; y += gridSpacing) {
       canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
     }
